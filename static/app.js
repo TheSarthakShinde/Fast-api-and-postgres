@@ -1,5 +1,5 @@
 "use strict";
-
+const BASE_URL = "https://studentsmanager-5pqh.onrender.com/"; // no trailing slash
 const $ = (id) => document.getElementById(id);
 const GRADES = [["A+", 90, "#7ce0c3"], ["A", 80, "#8fb4ff"], ["B", 70, "#c3a6ff"], ["C", 60, "#ffd37a"], ["F", 0, "#ff8a93"]];
 const state = { page: 1, total: 0, editing: null, deleting: null, request: 0 };
