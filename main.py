@@ -102,9 +102,17 @@ def get_db():
 
 
 #part 8 - create fast api app 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI ,Path,Depends
-from sqlalchemy.orm import Session 
+from sqlalchemy.orm import Session
+
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methds=["*"]
+    allow_headers = ["*"]
+)
 
 # part 9 = get one studetn 
 # Depends(get_db) = before runing this endpoint, run the get_db function 
