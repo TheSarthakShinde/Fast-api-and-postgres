@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradebook · Student records</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <h1>Gradebook</h1>
+        <p id="status" class="muted">Connecting…</p>
+      </div>
+      <button class="btn primary" id="addBtn">Add student</button>
+    </header>
+
+    <section class="overview" aria-label="Class overview">
+      <dl class="stats">
+        <div><dt>Students</dt><dd id="sTotal">–</dd></div>
+        <div><dt>Average marks</dt><dd id="sAvg">–</dd></div>
+        <div><dt>Pass rate</dt><dd id="sPass">–</dd></div>
+        <div><dt>Top scorer</dt><dd id="sTop">–</dd></div>
+      </dl>
+      <div class="spread">
+        <h2>Grade spread</h2>
+        <div id="spreadBar" class="bar"></div>
+        <ul id="legend" class="legend"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <label>Course<select id="course"><option value="">All courses</option></select></label>
+        <label>Sort by<select id="sortBy">
+          <option value="">Student ID</option><option value="name">Name</option>
+          <option value="age">Age</option><option value="marks">Marks</option>
+        </select></label>
+        <label>Order<select id="orderBy"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+        <label>Per page<select id="limit"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+        <form id="findForm" class="find">
+          <label>Find by ID<input id="findId" placeholder="S001" required></label>
+          <button class="btn">Find</button>
+        </form>
+      </div>
+
+      <table>
+        <thead><tr><th>Student</th><th>Course</th><th>Age</th><th>Marks</th><th>Grade</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <footer class="pager">
+        <span id="range" class="muted"></span>
+        <div>
+          <button class="btn" id="prev">Previous</button>
+          <button class="btn" id="next">Next</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="formDialog">
+    <form id="studentForm" novalidate>
+      <h2 id="formTitle"></h2>
+      <div class="fields">
+        <label>Student ID<input name="id" required pattern="[A-Za-z0-9_\-]+" title="Letters, numbers, - and _"></label>
+        <label>Full name<input name="name" required minlength="2" maxlength="50" pattern="[A-Za-z ]+" title="Letters and spaces only"></label>
+        <label class="wide">Email<input name="email" type="email" required></label>
+        <label>Course<input name="course" required maxlength="50" list="courseList"></label>
+        <label>Age<input name="age" type="number" required min="1" max="100" step="1"></label>
+        <label>Marks (0–100)<input name="marks" type="number" required min="0" max="100" step="1"></label>
+      </div>
+      <datalist id="courseList"></datalist>
+      <p class="error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button class="btn primary" id="saveBtn"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog">
+    <h2 id="vName"></h2>
+    <dl id="vBody" class="details"></dl>
+    <div class="actions"><button class="btn" data-close>Close</button></div>
+  </dialog>
+
+  <dialog id="deleteDialog">
+    <h2>Delete student?</h2>
+    <p id="deleteText" class="muted"></p>
+    <div class="actions">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn danger" id="confirmDelete">Delete student</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

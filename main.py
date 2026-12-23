@@ -1,7 +1,8 @@
 # part 1 load databse url from .env 
-
+# ... all routes, including @app.get("/students") ...
 import os
 from dotenv import load_dotenv 
+
 
 load_dotenv()
 
@@ -110,7 +111,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methds=["*"]
+    allow_methods=["*"],
     allow_headers = ["*"]
 )
 
@@ -226,4 +227,8 @@ def get_all(
     }
 
     
+# ... all routes, including @app.get("/students") ...
 
+from fastapi.staticfiles import StaticFiles
+STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="ui")
